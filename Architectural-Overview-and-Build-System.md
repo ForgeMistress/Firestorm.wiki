@@ -1,0 +1,1 @@
+This article will provide an overview of how to set everything up to start constructing your game as well as provide a breakdown of the libraries that exist within Firestorm. At the end of the article, I will go over the rationalle behind why everything is set up the way it is. Why at the end? Well, I hate it when I'm slapped with a wall of text 
