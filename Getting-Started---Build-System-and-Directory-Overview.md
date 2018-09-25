@@ -1,0 +1,16 @@
+This article will provide an overview of how to set everything up to start constructing your game as well as provide a breakdown of the libraries that exist within Firestorm and the directory structure. At the end of the article, I will go over the rationalle behind why everything is set up the way it is. Why at the end? Well, I hate it when I'm slapped with a wall of text when what I _really_ want is the deets on how to get started. So without any further ado...
+
+# Generating the Projects
+Firestorm uses Premake5 for generating the projects for your platform. Premake5 was chosen because I absolutely love Lua as a scripting language and since premake runs Lua scripts for its generation system, I jumped all over that.
+
+## ThirdParty Stuff
+Before I get into it, a mention should be made of the engine's dependencies. All of the third party source code used by Firestorm lives, apropriately, within the directory [ThirdParty](https://github.com/ForgeMistress/Firestorm/tree/master/ThirdParty). I took as much care as I could to write apropriate generators for Firestorm, so they should all be generated alongside the rest of the Firestorm libraries that make use of them. However, they might not be absolutely perfect due to the individual quirks that exist within the build systems of each of these libraries, so if there is something wrong with these scripts when you run them, please leave a ticket in the [Issues](https://github.com/ForgeMistress/Firestorm/issues) page.
+
+## Generating the Build
+To generate the projects for Firestorm, first you need to ensure that the Premake 5 binary is in your system's search path (the premake5 binary for Windows is provided with the repo clone). Then in the command line under the BuildScripts directory, run ``premake <generator>``. All of the projects or build scripts (depending on which generator you used) for the Firestorm libraries, the Third-party libraries, as well as a project for the unit tests, will then be dumped into the folder BuildScripts/Premake.
+
+## Adding Files
+If there's ever a need to add files to your project, all you need to do is run the generator again and premake will be smart enough to regenerate whatever projects are modified by the file addition. If you are working with Visual Studio or XCode, you will seldom need to do this since you can add new files to those projects through the IDE. However, if you are using make or some other script based build system, you'll probably need to run the generator again. Sometimes premake can be a bit finicky with its project modification detection, so sometimes you may need to nuke the entire BuildScripts/Premake directory and regenerate the projects. However, this shouldn't be necessary under most circumstances.
+
+# Building
+Once the projects or build scripts are generated, you are ready to get to work. Open the solution file that was dumped into BuildScripts/Premake (Firestorm<.your extension>) and you should be set. Set the UnitTests project as your startup project (XCode and other IDE users, do whatever you gotta do to make sure UnitTests is the project that runs when you hit compile and debug) and smash dat build button. The solution should build and then you should be faced with the UnitTests command line window. Check to ensure that all of the UnitTests complete without any errors and you should be good to go!

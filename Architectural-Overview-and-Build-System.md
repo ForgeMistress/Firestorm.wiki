@@ -1,6 +1,0 @@
-This article will provide an overview of how to set everything up to start constructing your game as well as provide a breakdown of the libraries that exist within Firestorm. At the end of the article, I will go over the rationalle behind why everything is set up the way it is. Why at the end? Well, I hate it when I'm slapped with a wall of text when what I _really_ want is the deets on how to get started. So without any further ado...
-
-# Generating the Projects
-Firestorm uses Premake5 for generating the projects for your platform. Premake5 was chosen because I absolutely love Lua as a scripting language and since premake runs Lua scripts for its generation system, I jumped all over that.
-
-All of the third party source code used by Firestorm lives, apropriately, within the directory [ThirdParty](https://github.com/ForgeMistress/Firestorm/tree/master/ThirdParty). I took as much care as I could to write apropriate generators for Firestorm, so they should all be generated alongside the rest of the Firestorm libraries that make use of them. They might not be absolutely perfect, so if there is something wrong with these scripts when you run them, leave a ticket in the [Issues](https://github.com/ForgeMistress/Firestorm/issues) page.
