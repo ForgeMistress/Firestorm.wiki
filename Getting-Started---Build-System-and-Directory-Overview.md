@@ -16,4 +16,20 @@ If there's ever a need to add files to your project, all you need to do is run t
 Once the projects or build scripts are generated, you are ready to get to work. Open the solution file that was dumped into BuildScripts/Premake (Firestorm<.your extension>) and you should be set. Set the UnitTests project as your startup project (XCode and other IDE users, do whatever you gotta do to make sure UnitTests is the project that runs when you hit compile and debug) and smash dat build button. The solution should build and then you should be faced with the UnitTests command line window. Check to ensure that all of the UnitTests complete without any errors and you should be good to go! If any of the UnitTests fail for your platform out of the box or if the build process for UnitTests fails for any reason, please leave a ticket and it will be investigated ASAP. Please include the platform you're compiling for and the version of your system's SDK that you are building against. Please also be sure to include details such as the output of the UnitTests that failed if the UnitTests compiled, or the output of your compiler if they did not compile.
 
 # Directory Structure
-As you no doubt noticed when you cloned the repository, the first party engine code is highly compartmentalized with classes organized into static libraries. One of the primary reasons behind this compartmentalization is for organizational purposes. The other reason, however, is to cut down on compile times. 
+As you no doubt noticed when you cloned the repository, the first party engine code is highly compartmentalized with classes organized into static libraries. One of the primary reasons behind this compartmentalization is for organizational purposes. The other reason, however, is to cut down on compile times. Whether or not this actually does that is debatable (I may have some things to set up to make the compile times better) however it's compartmentalized well enough that they aren't too bad. And the engine is relatively small, so it's not that big of a deal anyway.
+
+## Source
+Within the source directory are three other directories.
+
+* Applications
+* Libraries
+* Tests
+
+### Applications
+This is where the main logic of your application should live, as well as any support libraries that you want to write for the application. It is wise to compartmentalize the code in this way so that if you need to make any tools that use classes from your application, you can link against that application's support libraries and the tools and your game will be able to share a codebase.
+
+### Libraries
+This is where the first party Firestorm libraries live.
+
+### Tests
+This is where the source code to your unit tests should live. The details on creating a unit test that can be picked up by the build generator scripts is explained in the article ``Creating a new Unit Test``. It is HIGHLY encouraged that you leverage the unit test application when your developing your project, as unit tests can help catch a lot of errors and issues that might not otherwise crop up during your playtesting.
